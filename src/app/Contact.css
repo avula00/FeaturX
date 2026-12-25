@@ -1,0 +1,371 @@
+.fx-contact {
+  position: relative;
+  background-color: var(--nav-bg);
+  color: var(--nav-foreground);
+  padding: 4rem 1rem 4.5rem;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .fx-contact {
+    padding: 5.5rem 2rem 6rem;
+  }
+}
+
+.fx-contact-container {
+  max-width: 1372px;
+  margin: 0 auto;
+}
+
+/* Top Bar */
+.fx-contact-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--nav-border);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-contact.is-visible .fx-contact-topbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-contact-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.fx-contact-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+.fx-contact-dots {
+  display: none;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+@media (min-width: 640px) {
+  .fx-contact-dots {
+    display: flex;
+  }
+}
+
+.fx-contact-dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background-color: var(--nav-border);
+}
+
+.fx-contact-dot-active {
+  background-color: var(--primary);
+}
+
+.fx-contact-count {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--nav-muted);
+  margin: 0;
+}
+
+/* 2-Panel Split (Hapto cta-content-wrapper) */
+.fx-contact-split {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .fx-contact-split {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 3rem;
+  }
+}
+
+/* Left Panel: Direct Contact Info */
+.fx-contact-left {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+@media (min-width: 960px) {
+  .fx-contact-left {
+    max-width: 24rem;
+    padding-bottom: 2.5rem;
+    flex-shrink: 0;
+  }
+}
+
+.fx-contact.is-visible .fx-contact-left {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fx-contact-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.625rem;
+  background-color: color-mix(in oklab, var(--nav-foreground) 8%, transparent);
+  border: 1px solid var(--nav-border);
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: transform 250ms ease, border-color 250ms ease;
+}
+
+.fx-contact-item:hover .fx-contact-icon-tile {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.fx-contact-info-title {
+  font-size: 0.875rem;
+  color: var(--nav-muted);
+  margin: 0 0 0.25rem;
+}
+
+.fx-contact-info-link {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--nav-foreground);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.fx-contact-info-link:hover {
+  color: var(--primary);
+}
+
+.fx-contact-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--nav-border);
+}
+
+/* Right Panel: Work Enquiry Form */
+.fx-contact-form-panel {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: color-mix(in oklab, var(--nav-foreground) 4%, var(--nav-bg));
+  border: 1px solid var(--nav-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+@media (min-width: 640px) {
+  .fx-contact-form-panel {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .fx-contact-form-panel {
+    padding: 3.5rem 2.75rem;
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    gap: 2.5rem;
+  }
+}
+
+.fx-contact.is-visible .fx-contact-form-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fx-contact-heading-wrap {
+  max-width: 30rem;
+  perspective: 900px;
+}
+
+.fx-contact-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--nav-foreground);
+  margin: 0;
+}
+
+.fx-cnt-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.fx-cnt-word {
+  display: inline-block;
+  transform-origin: center bottom;
+  opacity: 0;
+  transform: translateY(115%) rotateX(-24deg);
+  filter: blur(6px);
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(80ms + var(--word-i, 0) * 70ms);
+}
+
+.fx-contact.is-visible .fx-cnt-word {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+  filter: blur(0);
+}
+
+.fx-cnt-word-accent {
+  color: var(--primary);
+}
+
+/* Form Layout */
+.fx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.fx-input-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .fx-input-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fx-field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--nav-muted);
+}
+
+.fx-input,
+.fx-select,
+.fx-textarea {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--nav-border);
+  background-color: color-mix(in oklab, var(--nav-foreground) 5%, var(--nav-bg));
+  color: var(--nav-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.fx-input::placeholder,
+.fx-textarea::placeholder {
+  color: color-mix(in oklab, var(--nav-muted) 65%, transparent);
+}
+
+.fx-input:focus,
+.fx-select:focus,
+.fx-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--nav-foreground) 8%, var(--nav-bg));
+}
+
+.fx-select option {
+  background-color: var(--nav-bg);
+  color: var(--nav-foreground);
+}
+
+.fx-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.fx-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 3.125rem;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+.fx-submit-btn:hover {
+  transform: translateY(-2px);
+}
+
+.fx-submit-btn:focus-visible {
+  outline: 2px solid var(--nav-foreground);
+  outline-offset: 2px;
+}
+
+.fx-form-success {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, var(--nav-border));
+  background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--nav-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-contact-topbar,
+  .fx-contact-left,
+  .fx-contact-form-panel,
+  .fx-cnt-word,
+  .fx-submit-btn {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

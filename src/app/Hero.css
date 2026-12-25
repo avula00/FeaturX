@@ -1,0 +1,674 @@
+.fx-hero-section {
+  --px: 0;
+  --py: 0;
+  --cx: 50%;
+  --cy: 35%;
+  --scroll-p: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@media (min-width: 768px) {
+  .fx-hero-section {
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+}
+
+.fx-hero-card {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--primary) 6%, var(--card));
+  padding: 6.25rem 1rem 3rem;
+  transform: scale(calc(1 - var(--scroll-p) * 0.02));
+  transform-origin: center top;
+  transition: transform 120ms linear;
+}
+
+@media (min-width: 768px) {
+  .fx-hero-card {
+    border-radius: 25px;
+    padding: 10.5rem 2rem 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fx-hero-card {
+    border-radius: 30px;
+    padding: 11.5rem 2.5rem 5rem;
+  }
+}
+
+/* Interactive cursor spotlight + ambient orbs */
+.fx-hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    34rem circle at var(--cx) var(--cy),
+    color-mix(in oklab, var(--primary) 13%, transparent),
+    transparent 65%
+  );
+  opacity: 0.9;
+  transition: opacity 300ms ease;
+}
+
+.fx-hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(64px);
+}
+
+.fx-hero-orb-1 {
+  top: -8rem;
+  left: 15%;
+  width: 28rem;
+  height: 28rem;
+  background: color-mix(in oklab, var(--primary) 16%, transparent);
+  animation: fx-orb-drift-1 14s ease-in-out infinite;
+}
+
+.fx-hero-orb-2 {
+  bottom: -10rem;
+  right: 12%;
+  width: 26rem;
+  height: 26rem;
+  background: color-mix(in oklab, var(--chart-3) 14%, transparent);
+  animation: fx-orb-drift-2 16s ease-in-out infinite;
+}
+
+/* Concentric arc backdrop with layered parallax */
+.fx-hero-arcs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: calc(1 - var(--scroll-p) * 0.55);
+}
+
+.fx-hero-arc {
+  position: absolute;
+  left: 50%;
+  bottom: -24rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--primary) 14%, transparent);
+  will-change: transform;
+}
+
+.fx-hero-arc-1 {
+  width: 44rem;
+  height: 44rem;
+  transform: translate3d(
+    calc(-50% + var(--px) * -10px),
+    calc(var(--py) * -8px + var(--scroll-p) * 28px),
+    0
+  );
+  animation: fx-arc-breathe 9s ease-in-out infinite;
+}
+
+.fx-hero-arc-2 {
+  width: 62rem;
+  height: 62rem;
+  transform: translate3d(
+    calc(-50% + var(--px) * -18px),
+    calc(var(--py) * -14px + var(--scroll-p) * 44px),
+    0
+  );
+  animation: fx-arc-breathe 11s ease-in-out 1.2s infinite;
+}
+
+.fx-hero-arc-3 {
+  width: 82rem;
+  height: 82rem;
+  transform: translate3d(
+    calc(-50% + var(--px) * -26px),
+    calc(var(--py) * -20px + var(--scroll-p) * 60px),
+    0
+  );
+  animation: fx-arc-breathe 13s ease-in-out 2.4s infinite;
+}
+
+.fx-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1372px;
+  margin: 0 auto;
+}
+
+.fx-hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translate3d(0, calc(var(--scroll-p) * -28px), 0);
+  opacity: calc(1 - var(--scroll-p) * 0.45);
+  will-change: transform, opacity;
+}
+
+/* Badge entrance */
+.fx-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  animation: fx-badge-reveal 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (min-width: 640px) {
+  .fx-hero-badge {
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+.fx-hero-badge-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background-color: var(--primary-foreground);
+  animation: fx-pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Masked 3D Word-by-Word Kinetic Headline */
+.fx-hero-title-wrap {
+  position: relative;
+  max-width: 54rem;
+  margin-top: 1.65rem;
+  perspective: 900px;
+}
+
+.fx-hero-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 8.8vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .fx-hero-title {
+    font-size: 3.375rem;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fx-hero-title {
+    font-size: 4.75rem;
+    line-height: 1.1;
+    letter-spacing: -1.52px;
+  }
+}
+
+.fx-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.fx-word {
+  display: inline-block;
+  transform-origin: center bottom;
+  opacity: 0;
+  transform: translateY(115%) rotateX(-26deg);
+  filter: blur(6px);
+  animation: fx-word-rise 880ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(120ms + var(--word-i, 0) * 65ms);
+  will-change: transform, opacity, filter;
+}
+
+.fx-word-accent {
+  color: var(--primary);
+}
+
+/* Floating capability tags with 3D pointer parallax */
+.fx-float-tag {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .fx-float-tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.45rem;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--card) 92%, transparent);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--foreground) 18%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(
+      calc(var(--px) * var(--depth-x, 12px)),
+      calc(var(--py) * var(--depth-y, 10px)),
+      0
+    );
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+    animation: fx-tag-pop 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+
+  .fx-float-tag:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+    box-shadow: 0 18px 34px -12px color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+
+  .fx-float-tl {
+    top: -1.75rem;
+    left: -5.5rem;
+    --depth-x: -16px;
+    --depth-y: -12px;
+    animation-delay: 420ms;
+  }
+
+  .fx-float-tr {
+    top: 1.25rem;
+    right: -7.5rem;
+    --depth-x: 18px;
+    --depth-y: -14px;
+    animation-delay: 520ms;
+  }
+
+  .fx-float-bl {
+    bottom: -2.25rem;
+    left: -6.5rem;
+    --depth-x: -14px;
+    --depth-y: 16px;
+    animation-delay: 620ms;
+  }
+
+  .fx-float-br {
+    bottom: -1.25rem;
+    right: -6rem;
+    --depth-x: 16px;
+    --depth-y: 14px;
+    animation-delay: 720ms;
+  }
+}
+
+@media (min-width: 1280px) {
+  .fx-float-tl {
+    left: -7.5rem;
+  }
+  .fx-float-tr {
+    right: -9rem;
+  }
+  .fx-float-bl {
+    left: -8.5rem;
+  }
+  .fx-float-br {
+    right: -8rem;
+  }
+}
+
+.fx-float-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--primary) 14%, var(--background));
+  color: var(--primary);
+}
+
+/* Description reveal */
+.fx-hero-details {
+  margin-top: 1.65rem;
+  max-width: 42.875rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(4px);
+  animation: fx-soft-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) 440ms forwards;
+}
+
+@media (min-width: 768px) {
+  .fx-hero-details {
+    font-size: 1.125rem;
+    line-height: 1.38;
+  }
+}
+
+/* Magnetic CTA buttons */
+.fx-hero-buttons {
+  margin-top: 2.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fx-soft-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) 560ms forwards;
+}
+
+.fx-btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow: hidden;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .fx-btn {
+    width: auto;
+    padding: 0 1.75rem;
+  }
+}
+
+.fx-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    color-mix(in oklab, white 22%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.fx-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.fx-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.fx-btn-dark {
+  background-color: var(--foreground);
+  color: var(--background);
+  box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--foreground) 35%, transparent);
+}
+
+.fx-btn-dark:hover {
+  box-shadow: 0 18px 36px -10px color-mix(in oklab, var(--primary) 42%, transparent);
+}
+
+.fx-btn-accent {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.fx-btn-accent:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  box-shadow: 0 14px 28px -12px color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+.fx-btn-roll {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.375rem;
+  line-height: 1.375rem;
+  overflow: hidden;
+}
+
+.fx-btn-roll-text {
+  display: block;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-btn:hover .fx-btn-roll-text {
+  transform: translateY(-100%);
+}
+
+.fx-btn-arrow {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-btn:hover .fx-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Mobile capability strip */
+.fx-mobile-tags {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fx-soft-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) 640ms forwards;
+}
+
+@media (min-width: 1024px) {
+  .fx-mobile-tags {
+    display: none;
+  }
+}
+
+.fx-mobile-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Lower Hero Transition + Scroll Cue */
+.fx-hero-transition {
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: center;
+  opacity: calc(1 - var(--scroll-p) * 0.7);
+  transform: translate3d(0, calc(var(--scroll-p) * -14px), 0);
+  animation: fx-soft-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+}
+
+@media (min-width: 640px) {
+  .fx-hero-transition {
+    margin-top: 4rem;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fx-hero-transition {
+    margin-top: 5.5rem;
+  }
+}
+
+.fx-hero-transition-text {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.fx-scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 2.25rem;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.fx-scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, var(--primary), transparent);
+  animation: fx-scroll-line 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Keyframes */
+@keyframes fx-badge-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fx-word-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes fx-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fx-tag-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes fx-pulse-dot {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes fx-orb-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes fx-orb-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3rem, -2rem, 0) scale(1.06);
+  }
+}
+
+@keyframes fx-arc-breathe {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fx-scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero-card,
+  .fx-hero-orb-1,
+  .fx-hero-orb-2,
+  .fx-hero-arc-1,
+  .fx-hero-arc-2,
+  .fx-hero-arc-3,
+  .fx-hero-top,
+  .fx-hero-badge,
+  .fx-hero-badge-dot,
+  .fx-word,
+  .fx-float-tag,
+  .fx-hero-details,
+  .fx-hero-buttons,
+  .fx-mobile-tags,
+  .fx-hero-transition,
+  .fx-scroll-cue::after {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .fx-btn,
+  .fx-btn::after,
+  .fx-btn-roll-text,
+  .fx-btn-arrow {
+    transition: none;
+  }
+}
